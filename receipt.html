@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Donation Receipt</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #ced0d3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .receipt {
+            background: white;
+            padding: 40px;
+            width: 400px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            color: #17094f;
+        }
+
+        h2 {
+            color: green;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            background: #17094f;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="receipt">
+    <h2>✔ Receipt is Ready</h2>
+
+    <p><strong>Name:</strong> <span id="rName"></span></p>
+    <p><strong>Email:</strong> <span id="rEmail"></span></p>
+    <p><strong>Donation Type:</strong> <span id="rType"></span></p>
+    <p><strong>Details:</strong> <span id="rDetails"></span></p>
+
+    <button onclick="goHome()">Back to Home</button>
+</div>
+
+<script>
+    document.getElementById("rName").innerText = localStorage.getItem("donorName");
+    document.getElementById("rEmail").innerText = localStorage.getItem("donorEmail");
+    document.getElementById("rType").innerText = localStorage.getItem("donationType");
+    document.getElementById("rDetails").innerText = localStorage.getItem("donationDetails");
+
+    function goHome() {
+        window.location.href = "donorsystem.html";
+    }
+</script>
+
+</body>
+</html>

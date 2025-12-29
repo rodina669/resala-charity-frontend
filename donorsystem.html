@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resala Charity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #ced0d3;
+            color: #0a0a6b;
+        }
+        header {
+            background: #17094f;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            font-size: 28px;
+            color: #ffffff;
+        }
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .hero {
+            position: relative;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .hero-text {
+            background: rgba(166, 166, 166, 0.5); 
+            color: #b22222; 
+            padding: 15px 30px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: -60px; 
+        }
+        .hero-text h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .hero-text p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        .hero button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: #260a4d;
+            color: white;
+            cursor: pointer;
+        }
+        .hero button:hover {
+            background: #6d6481;
+        }
+        .section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        .section h2 {
+            text-align: center;
+            color: #040465;
+            margin-bottom: 40px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* flex-wrap: wrap; */
+            gap: 20px;
+            justify-content: center;
+        }
+        .card-img {
+            width: 100%;
+            height: 120px; 
+            object-fit: cover; 
+            border-radius: 10px 10px 0 0; 
+            margin-bottom: 10px;
+        }
+        .card {
+            background: rgba(166, 166, 166, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 250px;
+            text-align: center;
+            color: #b22222;
+        }
+        .card h3 {
+            margin-bottom: 10px;
+        }
+        .donation-form input, .donation-form select, .donation-form button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        .donation-form button {
+            background: #250652;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s;
+        }
+        .donation-form button:hover {
+            background: #6d6481;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #250a52;
+            color: #ffffff;
+            margin-top: 50px;
+        }
+        @media(max-width: 768px){
+            .cards { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Resala Charity</h1>
+        <nav>
+            <a href="#activities">Activities</a>
+            <!-- <a href="#news">News</a> -->
+            <a href="#donate">Donate</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="resala photo.jpg" alt="Resala Charity" style="width: 100%; height:500px; display:block; border-radius:20px;">
+        <div class="hero-text">
+            <h2>Make a Difference Today</h2>
+            <p>Join us in helping those in need and changing lives.</p>
+            <button onclick="document.getElementById('donate').scrollIntoView({behavior: 'smooth'})">Make a Donation</button>
+        </div>
+    </section>
+
+    <section class="section" id="activities">
+        <h2>Our Activities</h2>
+        <div class="cards">
+            <div class="card">
+                <a href="details.html?activity=orphan">
+                    <img src="orphan care.jpeg" alt="Orphan Care" class="card-img">
+                </a>
+                <h3>Orphan Care</h3>
+                <p>Providing support and care for orphaned children.</p>
+            </div>
+            <div class="card">
+                <a href="details.html?activity=food">
+                    <img src="food donation.jpg" alt="Food Donation" class="card-img">
+                </a>
+                <h3>Food Donation</h3>
+                <p>Distributing food packages to families in need.</p>
+            </div>
+            <div class="card">
+                <a href="details.html?activity=medical">
+                    <img src="medical.jpg" alt="Medical Assistance" class="card-img">
+                </a>
+                <h3>Medical Assistance</h3>
+                <p>Helping provide essential medical services.</p>
+            </div>
+            <div class="card">
+                <a href="details.html?activity=clothes">
+                    <img src="cloth donation.jpeg" alt="Cloth Donation" class="card-img">
+                </a>
+                <h3>Clothes Donation</h3>
+                <p>Providing clothing to those in need.</p>
+            </div>
+            <div class="card">
+                <a href="details.html?activity=visiting">
+                    <img src="visiting activity.jpeg" alt="Visiting Activity" class="card-img">
+                </a>
+                <h3>Visiting Activity</h3>
+                <p>Providing visits and support to elderly individuals.</p>
+            </div>
+            <div class="card">
+                <a href="details.html?activity=blindcare">
+                    <img src="blind care.jpg" alt="Blind Care" class="card-img">
+                </a>
+                <h3>Blind Care</h3>
+                <p>Providing care and support for blind individuals.</p>
+            </div>
+            <div class="card">
+                <a href="details.html?activity=blooddonation">
+                    <img src="blood donation.jpg" alt="Blood Donation" class="card-img">
+                </a>
+                <h3>Blood Donation</h3>
+                <p>Providing blood donations to those in need.</p>
+            </div>
+            <div class="card">
+                <a href="details.html?activity=rtc">
+                    <img src="RTC.webp" alt="RTC Activity" class="card-img">
+                </a>
+                <h3>RTC Activity</h3>
+                <p>Providing Tutorial Lessons to volunteers or orphans.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- <section class="section" id="news">
+        <h2>Latest News</h2>
+        <div class="cards">
+            <div class="card">
+                <img src="community event.jpeg" alt="Community Event" class="card-img">
+                <h3>Community Event</h3>
+                <p>Our recent community event helped 100+ families.</p>
+            </div>
+            <div class="card">
+                <img src="fundraising campaign.webp" alt="Fundraising Campaign" class="card-img">
+                <h3>Fundraising Campaign</h3>
+                <p>New fundraising campaign to support education projects.</p>
+            </div>
+        </div>
+    </section> -->
+
+    <section class="section" id="donate">
+        <h2>Record Donation</h2>
+        <form class="donation-form">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="email" id="email" placeholder="Your Email" required />
+            <select id="select" required>
+                <option value="Money">Money</option>
+                <option value="Food">Food</option>
+                <option value="Clothes">Clothes</option>
+                <option value="Medical Supplies">Medical Supplies</option>
+            </select>
+            <input type="text" id="details" placeholder="Amount or Details" required />
+            <button type="submit">Submit Donation</button>
+        </form>
+    </section>
+
+    <footer>
+        &copy; 2025 Resala Charity Organization. All rights reserved.
+    </footer>
+    <script>
+        document.querySelector(".donation-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // alert("Your receipt is ready! Thank you for your donation ✔");
+            // this.reset();
+            
+            localStorage.setItem("donorName", document.getElementById("name").value);
+            localStorage.setItem("donorEmail", document.getElementById("email").value);
+            localStorage.setItem("donationType", document.getElementById("select").value);
+            localStorage.setItem("donationDetails", document.getElementById("details").value);
+
+            window.location.href = "receipt.html";
+            
+        });
+    </script>
+</body>
+</html>
+
+

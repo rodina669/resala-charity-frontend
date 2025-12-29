@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Activity Statistics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial;
+            background: #ced0d3;
+            padding: 40px;
+            font-size: 30px;
+            text-align: center;
+            color: #17094f;
+        }
+        canvas {
+            width: 600px;
+            height: 500px;
+            margin: auto;
+        }
+        button {
+            margin:20px 0;
+            padding: 10px 20px;
+            background: #17094f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #6d6481;
+        }
+        #desc1, #desc2 {
+            font-size: 30px;
+            margin: 10px auto;
+            max-width: 500px;
+            color: #4f090a;
+        }
+        p {
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+
+<h1 id="title"></h1>
+
+<!-- <button onclick="goBack()">⬅ Back to Home</button> -->
+
+<p id="desc1"></p>
+<p id="desc2"></p>
+
+<canvas id="myChart"></canvas>
+
+<script>
+    
+    const params = new URLSearchParams(window.location.search);
+    const activity = params.get("activity");
+
+    const title = document.getElementById("title");
+
+    let data;
+
+    const desc1 = document.getElementById("desc1");
+    const desc2 = document.getElementById("desc2");
+
+    if (activity === "orphan") {
+    title.innerText = "Orphan Care Statistics";
+    desc1.innerText = "Current Balance = 13,250 EGP";
+    desc2.innerText = "Needed Amount = 7,500 EGP";
+    data = [120, 90, 150];
+
+    } else if (activity === "food") {
+        title.innerText = "Food Donation Statistics";
+        desc1.innerText = "Current Balance = 20,500 EGP";
+        desc2.innerText = "Needed Amount = 5,000 EGP";
+        data = [300, 250, 400];
+
+    } else if (activity === "medical") {
+        title.innerText = "Medical Assistance Statistics";
+        desc1.innerText = "Current Balance = 10,450 EGP";
+        desc2.innerText = "Needed Amount = 6,570 EGP";
+        data = [80, 60, 110];
+
+    } else if (activity === "clothes") {
+        title.innerText = "Clothes Donation Statistics";
+        desc1.innerText = "Current Balance = 25,500 EGP";
+        desc2.innerText = "Needed Amount = 3,900 EGP";
+        data = [140, 110, 160];
+
+    } else if (activity === "visiting") {
+        title.innerText = "Visiting Activity Statistics";
+        desc1.innerText = "Current Balance = 30,250 EGP";
+        desc2.innerText = "Needed Amount = 2,000 EGP";
+        data = [60, 75, 90];
+
+    } else if (activity === "blindcare") {
+        title.innerText = "Blind Care Statistics";
+        desc1.innerText = "Current Balance = 20,650 EGP";
+        desc2.innerText = "Needed Amount = 2,700 EGP";
+        data = [50, 65, 85];
+
+    } else if (activity === "blooddonation") {
+        title.innerText = "Blood Donation Statistics";
+        desc1.innerText = "Current Balance = 9,950 EGP";
+        desc2.innerText = "Needed Amount = 10,500 EGP";
+        data = [200, 180, 260];
+
+    } else if (activity === "rtc") {
+        title.innerText = "RTC Activity Statistics";
+        desc1.innerText = "Current Balance = 16,750 EGP";
+        desc2.innerText = "Needed Amount = 3,800 EGP";
+        data = [40, 55, 70];
+
+    } else {
+        title.innerText = "Activity Statistics";
+        desc1.innerText = "Current Balance = 0 EGP";
+        desc2.innerText = "Needed Amount = 0 EGP";
+        data = [50, 70, 90];
+    }
+
+    new Chart(document.getElementById("myChart"), {
+        type: "bar",
+        data: {
+            labels: ["2023", "2024", "2025"],
+            datasets: [{
+                label: "Number of Beneficiaries",
+                data: data
+            }]
+        }
+    });
+    function goBack() {
+        window.location.href = "donorsystem.html";
+    }
+</script>
+
+
+
+<button onclick="goBack()">⬅ Back to Home</button>
+
+</body>
+</html>
